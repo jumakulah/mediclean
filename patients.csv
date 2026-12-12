@@ -1,0 +1,7 @@
+patient_id,name,age,diagnosis
+P001,John Smith,34,Diabetes
+P002,Mary Jones,28,Asthma
+P001,John Smith,34,Diabetes
+P003,Peter Brown,,Malaria
+P004,Sarah Wilson,45,Hypertension
+P005,David James,52,Diabetes

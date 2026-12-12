@@ -1,0 +1,14 @@
+
+/target/
+.DS_Store
+
+# CSV datasets
+*.csv
+!patients.csv
+
+# Generated reports
+*.txt
+
+# Environment files
+.env
+.env.*
