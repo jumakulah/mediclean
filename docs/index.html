@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MediClean - Healthcare data cleaning and quality reporting CLI built in Rust.">
+<title>MediClean | Healthcare Data Cleaning</title>
+
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f8fa;
+    color: #142b40;
+    line-height: 1.7;
+}
+nav {
+    background: #081e30;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2dd4bf;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 18px;
+}
+.hero {
+    background: linear-gradient(135deg, #081e30, #124e59);
+    color: white;
+    padding: 100px 8%;
+    text-align: center;
+}
+.hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+.hero p {
+    max-width: 700px;
+    margin: 20px auto 35px;
+    font-size: 20px;
+    color: #c4dce4;
+}
+.tag {
+    color: #5eead4;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+.button {
+    display: inline-block;
+    background: #0f766e;
+    color: white;
+    padding: 14px 25px;
+    margin: 6px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.button:hover { background: #115e59; }
+.outline {
+    background: transparent;
+    border: 1px solid #5eead4;
+}
+section {
+    padding: 65px 8%;
+    max-width: 1300px;
+    margin: auto;
+}
+h2 {
+    text-align: center;
+    font-size: 34px;
+    margin-top: 0;
+}
+.subtitle {
+    text-align: center;
+    color: #526779;
+    margin-bottom: 35px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #dce5ea;
+    box-shadow: 0 5px 20px #12304a08;
+}
+.card h3 { color: #0f766e; }
+.terminal {
+    background: #081e30;
+    color: #99f6e4;
+    padding: 25px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 15px;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    text-align: center;
+}
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+}
+.stat strong {
+    display: block;
+    font-size: 35px;
+    color: #0f766e;
+}
+.price {
+    font-size: 38px;
+    font-weight: bold;
+}
+.notice {
+    padding: 20px;
+    border-left: 4px solid #0f766e;
+    background: #e7f2f2;
+    border-radius: 5px;
+}
+footer {
+    background: #081e30;
+    color: #c4dce4;
+    text-align: center;
+    padding: 40px 20px;
+}
+footer a { color: #5eead4; }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MediClean.</div>
+    <div>
+        <a href="#features">Features</a>
+        <a href="#usage">How it works</a>
+        <a href="#download">Download</a>
+        <a href="#pricing">Pricing</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="tag">HEALTHCARE DATA INTELLIGENCE</div>
+    <h1>Clean data.<br>Better healthcare insights.</h1>
+    <p>
+        Automate healthcare CSV data cleaning,
+        remove duplicate records and generate
+        data quality reports with MediClean CLI.
+        Built in Rust. Processed locally.
+    </p>
+    <a class="button" href="#download">Download for Free</a>
+    <a class="button outline"
+       href="https://github.com/jumakulah/mediclean">
+       View on GitHub
+    </a>
+    <p style="font-size:14px">
+        Version 0.1.0 | Linux ARM64 &amp; x64
+    </p>
+</header>
+
+<section>
+    <h2>Better data starts here</h2>
+    <p class="subtitle">
+        Spend less time cleaning datasets and more
+        time discovering meaningful insights.
+    </p>
+    <div class="grid">
+        <div class="card">
+            <h3>The Problem</h3>
+            <p>Healthcare datasets frequently contain
+            duplicate entries, missing information
+            and inconsistent formatting. Manual
+            cleaning can be time-consuming.</p>
+        </div>
+        <div class="card">
+            <h3>The Solution</h3>
+            <p>MediClean automates essential
+            CSV cleaning tasks and produces
+            a clear report of detected data
+            quality issues.</p>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <h2>Powerful, simple features</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Duplicate Removal</h3>
+            <p>Automatically identify and remove
+            identical records.</p>
+        </div>
+        <div class="card">
+            <h3>Missing Value Detection</h3>
+            <p>Identify empty fields without
+            inventing patient information.</p>
+        </div>
+        <div class="card">
+            <h3>Data Quality Reports</h3>
+            <p>Generate reports containing record
+            counts and duplicate rates.</p>
+        </div>
+        <div class="card">
+            <h3>CSV Validation</h3>
+            <p>Detect inconsistent column counts
+            before exporting cleaned records.</p>
+        </div>
+        <div class="card">
+            <h3>Local Processing</h3>
+            <p>Process datasets on your own computer
+            without uploading them to a server.</p>
+        </div>
+        <div class="card">
+            <h3>Data Protection</h3>
+            <p>Preserve original input files and
+            prevent accidental file overwriting.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>See MediClean in action</h2>
+    <p class="subtitle">
+        Results from our fictional demonstration dataset
+    </p>
+    <div class="stats">
+        <div class="stat">
+            <strong>6</strong> Original records
+        </div>
+        <div class="stat">
+            <strong>1</strong> Duplicate removed
+        </div>
+        <div class="stat">
+            <strong>1</strong> Missing value
+        </div>
+        <div class="stat">
+            <strong>5</strong> Cleaned records
+        </div>
+    </div>
+</section>
+
+<section id="usage">
+    <h2>How it works</h2>
+    <p class="subtitle">
+        Download, extract and run MediClean.
+    </p>
+
+    <div class="terminal">
+<pre>$ chmod +x mediclean
+$ ./mediclean patients.csv
+
+MEDICLEAN DATA QUALITY REPORT
+=============================
+Total records: 6
+Duplicates removed: 1
+Missing values in input: 1
+Cleaned records: 5
+Duplicate rate: 16.67%
+Output file: cleaned.csv
+Status: Cleaning successful
+
+Report saved: report.txt</pre>
+    </div>
+
+    <p>Choose custom output filenames:</p>
+    <div class="terminal">
+<pre>./mediclean patients.csv -o clean.csv -r quality.txt</pre>
+    </div>
+    <p>Use new filenames if output files already exist.</p>
+</section>
+
+<section id="download">
+    <h2>Download MediClean</h2>
+    <p class="subtitle">
+        Version 0.1.0 — Free prototype release
+    </p>
+    <div class="grid">
+        <div class="card">
+            <h3>Linux ARM64</h3>
+            <p>Architecture: aarch64</p>
+            <p>Statically linked executable</p>
+            <p>Archive size: approximately 485 KB</p>
+            <a class="button"
+href="https://github.com/jumakulah/mediclean/releases/download/v0.1.0/mediclean-aarch64-unknown-linux-musl.tar.gz">
+                Download ARM64
+            </a>
+        </div>
+        <div class="card">
+            <h3>Linux x64</h3>
+            <p>Architecture: x86_64</p>
+            <p>Archive size: approximately 498 KB</p>
+            <a class="button"
+href="https://github.com/jumakulah/mediclean/releases/download/v0.1.0/mediclean-x86_64-unknown-linux-musl.tar.gz">
+                Download x64
+            </a>
+        </div>
+        <div class="card">
+            <h3>Source Code</h3>
+            <p>Explore the Rust implementation,
+            documentation and build instructions.</p>
+            <a class="button"
+href="https://github.com/jumakulah/mediclean">
+                View Repository
+            </a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Who is MediClean for?</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Healthcare Data Analysts</h3>
+            <p>Prepare datasets for analysis
+            and reporting.</p>
+        </div>
+        <div class="card">
+            <h3>Medical Researchers</h3>
+            <p>Identify basic data quality issues
+            in research datasets.</p>
+        </div>
+        <div class="card">
+            <h3>Students</h3>
+            <p>Learn practical data cleaning and
+            health informatics workflows.</p>
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <h2>Simple pricing</h2>
+    <p class="subtitle">
+        Free current release with proposed
+        future commercial plans.
+    </p>
+    <div class="grid">
+        <div class="card">
+            <h3>Community</h3>
+            <div class="price">€0</div>
+            <p>Available now</p>
+            <ul>
+                <li>CSV data cleaning</li>
+                <li>Duplicate removal</li>
+                <li>Missing value detection</li>
+                <li>Quality reports</li>
+            </ul>
+            <a class="button" href="#download">
+                Get Started
+            </a>
+        </div>
+        <div class="card">
+            <h3>Professional</h3>
+            <div class="price">€9/month</div>
+            <p>Proposed future plan</p>
+            <ul>
+                <li>Batch file processing</li>
+                <li>Advanced validation rules</li>
+                <li>Enhanced reporting</li>
+                <li>Priority support</li>
+            </ul>
+            <p>Planned — not yet available.</p>
+        </div>
+        <div class="card">
+            <h3>Enterprise</h3>
+            <div class="price">Custom</div>
+            <p>Proposed future plan</p>
+            <ul>
+                <li>Custom integrations</li>
+                <li>Organisation-specific rules</li>
+                <li>Dedicated support</li>
+            </ul>
+            <p>Planned — not yet available.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>About MediClean</h2>
+    <p>
+        MediClean was developed by Juma Mwakurira Kulah,
+        a Health Informatics student at Deggendorf
+        Institute of Technology, as part of the
+        Digital Business Skills module.
+    </p>
+    <div class="notice">
+        MediClean is an academic software prototype.
+        It has not been validated for clinical
+        production use. Demonstration data is fictional.
+        Users remain responsible for reviewing cleaned
+        data and meeting applicable privacy requirements.
+    </div>
+</section>
+
+<footer>
+    <div class="logo">MediClean.</div>
+    <p>Clean data. Better healthcare insights.</p>
+    <p>Developed by Juma Mwakurira Kulah</p>
+    <a href="https://github.com/jumakulah/mediclean">
+        GitHub Repository
+    </a>
+    <p>© 2026 MediClean</p>
+</footer>
+
+</body>
+</html>
