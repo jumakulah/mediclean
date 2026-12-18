@@ -1,0 +1,68 @@
+
+name: Test MediClean Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-musl
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-musl
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Download published application
+        run: |
+          curl -fL --retry 3 \
+            https://github.com/jumakulah/mediclean/releases/download/v0.1.0/mediclean-${{ matrix.target }}.tar.gz \
+            -o mediclean.tar.gz
+          tar -xzf mediclean.tar.gz
+          chmod +x mediclean
+
+      - name: Verify executable
+        run: |
+          uname -m
+          file mediclean
+          ./mediclean --version
+          ./mediclean --help
+
+      - name: Create fictional dataset
+        run: |
+          cat > patients.csv <<'EOF'
+          patient_id,name,age,diagnosis
+          P001,John Smith,34,Diabetes
+          P002,Mary Jones,28,Asthma
+          P001,John Smith,34,Diabetes
+          P003,Peter Brown,,Malaria
+          P004,Sarah Wilson,45,Hypertension
+          P005,David James,52,Diabetes
+          EOF
+
+      - name: Run MediClean
+        run: |
+          ./mediclean patients.csv \
+            -o cleaned.csv \
+            -r report.txt
+
+      - name: Verify cleaning results
+        run: |
+          cat cleaned.csv
+          cat report.txt
+          test "$(wc -l < cleaned.csv)" -eq 6
+          grep -F "Total records: 6" report.txt
+          grep -F "Duplicates removed: 1" report.txt
+          grep -F "Missing values in input: 1" report.txt
+          grep -F "Cleaned records: 5" report.txt
+          test "$(grep -c '^P001,' cleaned.csv)" -eq 1
+          grep -F 'P003,Peter Brown,,Malaria' cleaned.csv
+          echo "ALL TESTS PASSED"
